@@ -1,5 +1,7 @@
 This page describes how to get started with using this library
 
+![git repository image](https://github.com/mipidisaster/Library/raw/master/_image/git-commands.png)
+
 # Clone Repository
 To clone this repository, use the following command:
 
@@ -22,3 +24,14 @@ Will add a tag to the current commit within the "local respository"...i think
     git push origin <tag number>
 Will move the contents of the "local repository" to the "remote repository" (in this case GitHub), account deatils would be required for this.
 The push origin, will share the tag with the "remote repository"
+
+# Basic commands
+    git status
+Provides the status of the current repository, when compared with the `Master` or which ever version has been cloned
+
+    git diff
+Similar to above, however shows any changes in the files
+
+    git checkout
+    git checkout <tag name>
+Will update the "workspace" with either the contents of "index", or revert back to the contents as per `<tag name>`
