@@ -11,6 +11,8 @@ Interrupt function names has followed the same layout, using `int` at the start,
 So....why am I writing this here? Well that is because the design of the polling function(s) is fairly easy, as the device is dedicated to that particular communication, however! the interrupt based communication is different. This is because once the device comes back to service the I/O it won't necessarily know what to do with the data, without some level of infrastructure around it - hence the introduction of my ***Form System***.
 
 # Form System
+![Form System Interface](https://github.com/mipidisaster/Library/raw/master/_image/Diagram-Source.png)
+
 What the Form System allows, is for the class to have a queuing system for data requests along a particular I/O device. The contents of this form will vary depending upon the device/driver, however the basics are:
  * Pointer to were data to be transmitted/received
  * Number of data points to transmit (in all cases assumed to be 8bits)
@@ -19,6 +21,14 @@ What the Form System allows, is for the class to have a queuing system for data 
  * Pointer to a fault flag (so can indicate any specific faults with communication)
 
 ## How this works
-You will need to have a `Driver` that you want to communicate via, on creation of the class for this it will need to be provided the `Form` stored in some memory location to use as it's internal queue/memory of data requests.
-When a request is triggered, it will be put onto the queue, and the interrupts for that driver enabled.
-The driver will then pull the next request off the queue, and make it the active `Form`, and retrieve the data and push/pull data as required.
+1. A `Driver` class will need to be declared, and provided with a `Form` queue to use as its internal queue/memory for data requests
+2. When a request is needed, it will be put onto the `Driver` queue, and the interrupt(s) for this driver enabled
+3. `Driver` will then pull the request off the queue, and make it the active `Form`, and start retrieving the data as required
+   * The `Driver` class will keep track for each data packet transmitted, decrementing this down to zero
+   * Any faults will result in the fault being provided to the source requester
+4. Once the data communication is completed (or faulted), the number of data packets communicated will be added to the source completed flag
+   * Management of the source completed flag, and fault flags is to handled external to the `Driver`
+5. At this point, the `Driver` will then see if there is any other requests (returning to number 3)
+6. If there are no requests, the `Driver` will de-activate; till a new request is provided
+
+Therefore, as the image above shows, this facilitates multiples devices communicating via the same I/O driver (i.e. I2C, or SPI). Any faults specific to that communication or device will be isolated to that device. However, any faults with the driver will obviously cause issues for all devices.
