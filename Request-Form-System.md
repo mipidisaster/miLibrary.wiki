@@ -1,0 +1,4 @@
+The drivers within this repository have been designed in an attempt to cater for all use cases that would be needed within a MCU/embedded device. Therefore, in the case of external communication, there are typically two ways that this can be managed:
+'[Polling](https://en.wikipedia.org/wiki/Polling_(computer_science))' Communication | '[Interrupt](https://en.wikipedia.org/wiki/Interrupt)' Communication
+--- | --- 
+When communicating with an external device the embedded device will do nothing other than check the status of the I/O, until the input has been recieved | Interrupt based, will allow the embedded device to do other functions whilst awaiting a receive event from the external device
