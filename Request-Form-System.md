@@ -32,3 +32,8 @@ What the Form System allows, is for the class to have a queuing system for data 
 6. If there are no requests, the `Driver` will de-activate; till a new request is provided
 
 Therefore, as the image above shows, this facilitates multiples devices communicating via the same I/O driver (i.e. I2C, or SPI). Any faults specific to that communication or device will be isolated to that device. However, any faults with the driver will obviously cause issues for all devices.
+
+## Direct Memory Access (DMA)
+The design of the Form system also allows for the embedded device to make use of DMA. As all the information needed to populate a DMA interface (or at least the STM32 DMA) is contained within the Form.
+The only difference is how the `Driver` manages the interrupts. For normal interrupts, each data packet would trigger an interrupt and the embedded device would need to put the next data packet onto the HAL.
+The DMA handles this, and will only flag an event if there is an error, or the communication has completed.
