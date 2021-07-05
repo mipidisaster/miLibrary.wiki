@@ -35,3 +35,10 @@ Similar to above, however shows any changes in the files
     git checkout
     git checkout <tag name>
 Will update the "workspace" with either the contents of "index", or revert back to the contents as per `<tag name>`
+
+# Guides
+Suggestions on how to setup Git - https://guides.github.com/
+
+Further guides - https://docs.github.com/en
+
+Pro Git book - https://git-scm.com/book/en/v2 (a bit difficult to read)
