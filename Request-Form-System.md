@@ -15,7 +15,7 @@ What the Form System allows, is for the class to have a queuing system for data 
  * Pointer to were data to be transmitted/received
  * Number of data points to transmit (in all cases assumed to be 8bits)
  * Pointer to a completed flag (expected to be unique for each communication string)
-   * This will essentially be a counter, starting at the number of data points to transmit, and be decremented till hits zero.
+   * This will essentially be a counter, starting at zero and will hit the number of data points to transmit
  * Pointer to a fault flag (so can indicate any specific faults with communication)
 
 ## How this works
