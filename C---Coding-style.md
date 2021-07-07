@@ -62,7 +62,12 @@ std::list<int>::iterator int_it;
 
 ### Constants
 Constants, wherever they are used, are **ALL_CAPITALS**.
-....However, they can be a mix - depending upon how 'readable' it would be
+....However, uf a constant/#define is specific to a class or C++ file, then the name needs to start with the name of the class or filename.
+e.g.
+```
+#define AD741x_EXAMPLE_DEFINE
+class AD741x {}
+```
 
 ### Member variables
 Variables that are members of a class (sometimes called fields) are **under_scored**, with a trailing underscore added.
