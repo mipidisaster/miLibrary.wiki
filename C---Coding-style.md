@@ -90,17 +90,18 @@ static int exampleFunction_(int example_arg_);
 ## Global
 I define Global as:
 * Variable which is defined outside of a function (i.e. global to the file it is declared within), **however** not used anywhere else within the system.
-* Protected functions/variables within a class
+* Protected functions/variables within a class (note, it will still need to end with '_')
 
 In this case the name should *start* with a `_`
 ```
 int _good_example;
+protected int _member_example_
 ```
 
 ## Universal
 I define Univsersal as:
 * Variable which is defined outside of a function, and used in multiple files (i.e. other files make use of **extern**)
-* Public functions/variables within a class
+* Public functions/variables within a class (this overrides the Member variable example above; so no underscore)
 
 In this case the name should just be normal (no extra underscores).
 The main reason for this, is due to STM32CubeMX; this generates the `HandleTypeDef`'s without any underscores before or after the name. I therefore want these to be used within my tasks, for which I use **extern** to pull them across.
