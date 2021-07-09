@@ -70,43 +70,16 @@ class AD741x {}
 ```
 
 ### Member variables
-Variables that are members of a class (sometimes called fields) are **under_scored**, with a trailing underscore added.
+Variables that are members of a class (sometimes called fields) are **under_scored**, with a preceding/trailing underscore added (only protected and private).
 E.g.:
 ```
-int example_int_;
+private:
+int _example_int_;
+
+public:
+int public_int;
 ```
 
-# Function/Variable scopes
-As it is possible to declare variables/functions in different ways such as to state that they are local to a function, global to a file, or universal to the system. I've decided that the following naming system is to be used when declaring things in this manner:
-
-## Local
-I define Local as:
-* Variable which is created within the function, and will be destroyed once the function is completed.
-  * note static declared local variables, will be stated later on
-* Function which is declared as static
-* Private functions/variables within a class
-
-In this case the name should *end* with a `_` (similar to the Member variables example above):
-```
-int good_example_;
-static int exampleFunction_(int example_arg_);
-```
-
-## Global
-I define Global as:
-* Variable which is defined outside of a function (i.e. global to the file it is declared within), **however** not used anywhere else within the system.
-* Protected functions/variables within a class (note, it will still need to end with '_')
-
-In this case the name should *start* with a `_`
-```
-int _good_example;
-protected int _member_example_
-```
-
-## Universal
-I define Univsersal as:
-* Variable which is defined outside of a function, and used in multiple files (i.e. other files make use of **extern**)
-* Public functions/variables within a class (this overrides the Member variable example above; so no underscore)
-
-In this case the name should just be normal (no extra underscores).
-The main reason for this, is due to STM32CubeMX; this generates the `HandleTypeDef`'s without any underscores before or after the name. I therefore want these to be used within my tasks, for which I use **extern** to pull them across.
+# Local variables
+Any variable which is to be used only within a function call, needs to have the name start with `lc_`, this way it is easy to determine what the scope of the parameter is.
+Additionally, as per the Google standard, ensure that any declaration of a variable is as close as possible to its definition. [Google:Local Variables](https://google.github.io/styleguide/cppguide.html#Local_Variables)
