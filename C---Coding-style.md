@@ -79,7 +79,3 @@ int _example_int_;
 public:
 int public_int;
 ```
-
-# Local variables
-Any variable which is to be used only within a function call, needs to have the name start with `lc_`, this way it is easy to determine what the scope of the parameter is.
-Additionally, as per the Google standard, ensure that any declaration of a variable is as close as possible to its definition. [Google:Local Variables](https://google.github.io/styleguide/cppguide.html#Local_Variables)
