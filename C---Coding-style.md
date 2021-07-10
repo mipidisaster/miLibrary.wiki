@@ -2,6 +2,7 @@ The template and the format for C++ files is stored within the `_preferences` fo
 The layout follows the same style as per the ROS suggested style, found [here](http://wiki.ros.org/CppStyleGuide).
 
 The below has been mainly copied across from the http://wiki.ros.org/CppStyleGuide, so please refer to that for more details. I've made a few changes to how variables/functions are to be used if are based locally, globally, universal.
+[Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html)
 
 # Naming
 The following shortcuts are used in this section to denote naming schemes:
