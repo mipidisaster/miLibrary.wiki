@@ -63,7 +63,7 @@ std::list<int>::iterator int_it;
 
 ### Constants
 Constants, wherever they are used, are **ALL_CAPITALS**.
-....However, uf a constant/#define is specific to a class or C++ file, then the name needs to start with the name of the class or filename.
+....However, if a constant/#define is specific to a class or C++ file, then the name needs to start with the name of the class or filename.
 e.g.
 ```
 #define AD741x_EXAMPLE_DEFINE
