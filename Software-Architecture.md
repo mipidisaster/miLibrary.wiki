@@ -37,3 +37,14 @@ I will need to look into how to set this up, as I don't want this naming to exis
 This way it is possible to figure out where the signal has been sourced from. The intend is that the HAL signals can only interface with the System Layer/Shared Resource Layer, and that the Application Layer can only take signals from the System or Shared Resource Layer.
 
 The above example demonstrates the power of this setup. As the "Derived Angle" node, can be placed anywhere within the system, doesn't necessarily need to be within the embedded device. The C code, or python code can also be tested out-of-system (i.e. in MATLAB/SIMULINK) with simulation signals prior to putting it into the system.
+
+# Folder structure
+Will need to look into the specifics of this for ROS, however for embedded devices the intended folder structure is as follows
+```
+<project root>
+  ├─ 0_hardware_driver
+  ├─ 1_hardware_arbitration_layer
+  ├─ 2_system_layer
+  ├─ 3_system_interface
+  └─ 4_application_layer
+```
