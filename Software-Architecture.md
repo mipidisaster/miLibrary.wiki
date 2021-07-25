@@ -14,5 +14,26 @@ Whereas the top most layer, will have the higher level of abstraction from this;
 
 As I want to have some level of fault detection and annunciation; as I want to be aware of any issues that the system may experience. I want to have a seperate layer which is common/shared between the System Layer/Application Layer. Along with fault detection, it will also manage a level of logging (ROS) as well as external communication.
 So the model will look more like:
+![SW Architecture Image](https://github.com/mipidisaster/Library/raw/master/_image/SW_Architecture.png)
 
+To aid in seperating out modules/components/nodes, each will have a layer file (.h/.cpp) indicating the data which is made available to other systems for consumption. Anything which is NOT captured within these interface/boundary files is not available for utilization with other nodes.
+Additionally, as I intend to use this within either a RTOS or scheduler system, I will be implementing "light" semaphores with each data that is shared externally.
+> Obviously the nodes which generates the data will be the owner of this, however there is likely to be a scenarios were I want to reset this to some value from another component. This is were the semaphore will come in handy :D
 
+So updating the above diagram with this layer/boundary gives:
+![SW Architecture Bounded](https://github.com/mipidisaster/Library/raw/master/_image/SW_Architecture.png)
+
+# ROS Architecture
+The intended way that this will work within the ROS environment is shown in the diagram below:
+![SW Architecture Bounded](https://github.com/mipidisaster/Library/raw/master/_image/ROS_Architecture.png)
+
+The topics from each node need to follow the below naming system
+```
+< Embedded Device Source > / < Source - HAL/SYS/APP > / < Topic name >
+```
+Where - HAL is the "Hardware Arbitration Layer", SYS is the "Systems Layer", and APP is the "Application Layer"
+I will need to look into how to set this up, as I don't want this naming to exist within the code, I would like this to be part of the launch file.
+
+This way it is possible to figure out where the signal has been sourced from. The intend is that the HAL signals can only interface with the System Layer/Shared Resource Layer, and that the Application Layer can only take signals from the System or Shared Resource Layer.
+
+The above example demonstrates the power of this setup. As the "Derived Angle" node, can be placed anywhere within the system, doesn't necessarily need to be within the embedded device. The C code, or python code can also be tested out-of-system (i.e. in MATLAB/SIMULINK) with simulation signals prior to putting it into the system.
