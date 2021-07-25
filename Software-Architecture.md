@@ -43,7 +43,7 @@ The above example demonstrates the power of this setup. As the "Derived Angle" n
 Will need to look into the specifics of this for ROS, however for embedded devices the intended folder structure is as follows
 ```
 <project root>
-  ├─ 0_hardware_driver
+  ├─ 0_hardware_drivers
   │     ├─ spi_dev_driver
   │     │     ├─ spi_dev_driver.h
   │     │     ├─ spi_dev_driver.cpp
@@ -52,8 +52,10 @@ Will need to look into the specifics of this for ROS, however for embedded devic
   │     └─ others...
   ├─ 1_hardware_arbitration_layer
   ├─ 2_system_layer
-  ├─ 3_system_interface
-  └─ 4_application_layer
+  ├─ 3_shared_resource_layer
+  ├─ 4_middle_interface_layer
+  ├─ 5_application_layer
+  └─ 6_application_interface_layer
 ```
 
 This way, as you go down the folder structure the abstraction increases!!
