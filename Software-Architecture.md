@@ -43,8 +43,16 @@ Will need to look into the specifics of this for ROS, however for embedded devic
 ```
 <project root>
   ├─ 0_hardware_driver
+  │     ├─ spi_dev_driver
+  │     │     ├─ spi_dev_driver.h
+  │     │     ├─ spi_dev_driver.cpp
+  │     │     ├─ spi_dev_driver_parameters.h
+  │     │     └─ spi_dev_driver_parameters.cpp
+  │     └─ others...
   ├─ 1_hardware_arbitration_layer
   ├─ 2_system_layer
   ├─ 3_system_interface
   └─ 4_application_layer
 ```
+
+This way, as you go down the folder structure the abstraction increases!!
