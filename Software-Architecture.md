@@ -22,7 +22,7 @@ Additionally, as I intend to use this within either a RTOS or scheduler system, 
 > Obviously the nodes which generates the data will be the owner of this, however there is likely to be a scenarios were I want to reset this to some value from another component. This is were the semaphore will come in handy :D
 
 So updating the above diagram with this layer/boundary gives:
-![SW Architecture Bounded](https://github.com/mipidisaster/Library/raw/master/_image/SW_Architecture.png)
+![SW Architecture Bounded](https://github.com/mipidisaster/Library/raw/master/_image/SW_Interface_Architecture.png)
 
 # ROS Architecture
 The intended way that this will work within the ROS environment is shown in the diagram below:
