@@ -14,6 +14,7 @@ Whereas the top most layer, will have the higher level of abstraction from this;
 
 As I want to have some level of fault detection and annunciation; as I want to be aware of any issues that the system may experience. I want to have a dedicated "sub-layer" within the System layer to cater for common/shared resources in the system. Along with fault detection, it will also manage a level of logging (ROS) as well as external communication.
 So the model will look more like:
+
 ![SW Architecture Image](https://github.com/mipidisaster/Library/raw/master/_image/SW_Architecture.png)
 
 To aid in seperating out modules/components/nodes, each will have a layer file (.h/.cpp) indicating the data which is made available to other systems for consumption. Anything which is NOT captured within these interface/boundary files is not available for utilization with other nodes.
