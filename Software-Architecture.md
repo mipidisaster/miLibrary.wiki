@@ -12,7 +12,7 @@ Lowest Layer -> Hardware Layer / OS
 The bottom most layer will be the most hardware specific, as this would need to be tailed for what device the system is embedded on, as well as what interfaces exist.
 Whereas the top most layer, will have the higher level of abstraction from this; therefore would be working with real-world parameters (speed, distances, etc.). Can therefore be put on any device; so long as similar inputs are provided.
 
-As I want to have some level of fault detection and annunciation; as I want to be aware of any issues that the system may experience. I want to have a seperate layer which is common/shared between the System Layer/Application Layer. Along with fault detection, it will also manage a level of logging (ROS) as well as external communication.
+As I want to have some level of fault detection and annunciation; as I want to be aware of any issues that the system may experience. I want to have a dedicated "sub-layer" within the System layer to cater for common/shared resources in the system. Along with fault detection, it will also manage a level of logging (ROS) as well as external communication.
 So the model will look more like:
 ![SW Architecture Image](https://github.com/mipidisaster/Library/raw/master/_image/SW_Architecture.png)
 
