@@ -48,7 +48,6 @@ Will need to look into the specifics of this for ROS, however for embedded devic
   │     │     ├─ spi_dev_driver.h
   │     │     ├─ spi_dev_driver.cpp
   │     │     ├─ spi_dev_driver_parameters.h
-  │     │     ├─ spi_dev_driver_parameters.cpp
   │     │     └─ others...
   │     └─ others...
   ├─ 1_hardware_arbitration_layer
