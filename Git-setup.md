@@ -26,6 +26,7 @@ The fetch command, will pull any new tags added via webpage into remote
     git push origin <tag number>
 Will move the contents of the "local repository" to the "remote repository" (in this case GitHub), account deatils would be required for this.
 The push origin, will share the tag with the "remote repository"
+(for note, the origin is the remote repository)
 
 # Basic commands
     git status
