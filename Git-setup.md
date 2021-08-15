@@ -18,7 +18,9 @@ Above will add any changes from the "workspace" (local area) to the "index"
 Will move the contents of the "index" to the "local repository"
 
     git tag -a <tag number> -m "my tagged version"
-Will add a tag to the current commit within the "local respository"...i think
+    git fetch --tags
+Will add a tag to the current commit within the "local respository"...i think.
+The fetch command, will pull any new tags added via webpage into remote
 
     git push
     git push origin <tag number>
