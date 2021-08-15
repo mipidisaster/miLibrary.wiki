@@ -28,6 +28,11 @@ Will move the contents of the "local repository" to the "remote repository" (in 
 The push origin, will share the tag with the "remote repository"
 (for note, the origin is the remote repository)
 
+# Branches
+    git checkout <branchname>
+    git checkout -b <new-branchname>
+The above comments will link the current workspace/local repository to the desired branchname.
+
 # Basic commands
     git status
 Provides the status of the current repository, when compared with the `Master` or which ever version has been cloned
