@@ -32,6 +32,7 @@ The push origin, will share the tag with the "remote repository"
     git checkout <branchname>
     git checkout -b <new-branchname>
 The above comments will link the current workspace/local repository to the desired branchname.
+'-b' will create the specified branch
 
 # Basic commands
     git status
