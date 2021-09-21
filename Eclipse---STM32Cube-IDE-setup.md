@@ -20,3 +20,5 @@ user@machine:~/Downloads$ cd ~/eclipse
 user@machine:~/eclipse$ ./eclipse &
     & = Will run the executable in the background (i.e. not within the current shell/terminal
 ```
+> It'll be at this point when you are likely to realise that you'll need java installed to get this to work!
+> `sudo apt install default-jdk`
