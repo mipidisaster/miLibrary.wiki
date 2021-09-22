@@ -23,3 +23,18 @@ user@machine:~/Downloads$ cd ~/eclipse
 user@machine:~/eclipse$ ./eclipse &
     & = Will run the executable in the background (i.e. not within the current shell/terminal
 ```
+## Create Eclipse Icon (with shell enviornment loading)
+Should now have a working installation of Eclipse. However, currently the only way to run this is via the terminal. Can create a `eclipse.desktop` file as follows:
+```
+user@machine:~/.local/share/applications$ more eclipse.desktop
+  [Desktop Entry]
+  Type = Application
+  Exec = bash -i -c /home/user/eclipse/eclipse
+  Name = ROS-Eclipse
+  Icon = /home/user/eclipse/icon.xpm
+  Terminal = False
+  Categories = Development;IDE;C++;ROS;Java;Ant
+  MimeType = text/x-c++src;text/x-c++hdr;text/x-xsrc;application/x-designer;
+```
+> Obviously some of the above would need to modified to take into account the location of the Eclipse installation.
+The reason why the Exec states _bash -i -c_ is because the website - http://wiki.ros.org/IDEs#Eclipse indicates that this will source the bashrc in which ROS will have been sourced already.
