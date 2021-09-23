@@ -63,3 +63,30 @@ source /opt/ros/noetic/setup.bash
 Can now make use of `arm-linux-gnueabihf-gdb` for debugging of ARM code.
 
 ## Setup ssh key with external device
+First generate a public key and private key on the local machine, using: `ssh-keygen`.
+I've normally selected the default parameters - however, believe that there are some things that can be done here to improve security. Ultimatley, this will generate a key within the `.ssh` folder on the local machine: a file called `id_rsa.pub` and `id_rsa` will be in the `.ssh` folder.
+This needs to be pushed to the remote device via:
+```
+user@machine:~$ scp ~/.ssh/id_rsa.pub username@remotedevice:/home/username
+```
+> Note, the `id_rsa` is the private keys, and `id_rsa.pub` is the public keys (hence why it is being pushed to the remote device)
+
+You'll now need to log into the remote device, and add this public key to the remote local's `uathorized_keys`, located in `~.ssh/authorized_keys'. The following is one route to do this:
+```
+user@machine:~$ ssh username@remotedevice
+
+username@remotedevice:~$ cat id_rsa.pub >> ~/.ssh/authorized_keys
+username@remotedevice:~$ chmod 600 ~/.ssh/authorized_keys
+```
+> Note, may need to make this file if it doesn't exist already on the remote device.
+> chmod 600, makes the file a private file only for 'username'
+
+## ROS for remote depolyment update
+As it is expected the remote device will be used for ROS, the system environment will need to be updated such that it looks at the ROS setup.bash file. This is done via updating the `/etc/profile` file.
+> File in `etc` are configuration files for the system (and other miscellaneous stuff).
+So after logining into the remote device (see steps `ssh` option above), you'll need to switch to the root user.
+```
+username@remotedevice:~$ sudo su
+username@remotedevice:~$ echo "source/opt/ros/<distrubition>/setup.bash" >> /etc/profile
+```
+> After this you don't need to reference the `setup.bash` within the user's `.bashrc` file.
