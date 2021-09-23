@@ -60,3 +60,6 @@ user@machine:~$ tail -2 .bashrc
 export PATH=$PATH:~tools/arm-bcm2708/gcc-linaro-linux-gnueabihf-raspbian-x64/bin
 source /opt/ros/noetic/setup.bash
 ```
+Can now make use of `arm-linux-gnueabihf-gdb` for debugging of ARM code.
+
+## Setup ssh key with external device
