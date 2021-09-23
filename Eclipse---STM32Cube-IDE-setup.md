@@ -38,3 +38,11 @@ user@machine:~/.local/share/applications$ more eclipse.desktop
 ```
 > Obviously some of the above would need to modified to take into account the location of the Eclipse installation.
 The reason why the Exec states _bash -i -c_ is because the website - http://wiki.ros.org/IDEs#Eclipse indicates that this will source the bashrc in which ROS will have been sourced already.
+
+## Eclipse extra(s)
+Via the `help/install new software...`, install the following:
+* Programming Languages/Eclipse Java Delopment Tools (Work with '2020-06')
+* General Purpose Tools/Remote System Explorer (all of them) (work with '2020-06')
+* All terminals (work tiwh 'http://www.mihai-nita.net/eclipse')
+> As per note in https://wiki.ros.org/IDEs#Running_and_debugging_your_executables_within_Eclipse
+* ArbitraryLine (Eclipse Marketplace)
