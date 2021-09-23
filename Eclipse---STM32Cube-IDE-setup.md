@@ -46,3 +46,17 @@ Via the `help/install new software...`, install the following:
 * All terminals (work tiwh 'http://www.mihai-nita.net/eclipse')
 > As per note in https://wiki.ros.org/IDEs#Running_and_debugging_your_executables_within_Eclipse
 * ArbitraryLine (Eclipse Marketplace)
+
+# Cross-Compliation support
+As it is likely that Eclipse will be installed onto a desktop computer (e.g. Intel x86), it will be unable to compile/understand code designed for an ARM processor (i.e. RaspberryPi).
+So cross-complication support will need to be provided. Based upon some testing, believe that the best way to support this is through the use of the Linaro Toolchain for Raspbian. Which can be downloaded from the RPi Foundation, steps are as follows (assumes git is already installed):
+```
+user@machine:~$ git clone https://github.com/raspberrypi/tools.git
+```
+With that everything needed to cross-compile is within the home folder 'tools'. However, you'll need to use the full filepath, unless it gets added to the `.bashrc` file in the home directory.
+The following will fix this:
+```
+user@machine:~$ tail -2 .bashrc
+export PATH=$PATH:~tools/arm-bcm2708/gcc-linaro-linux-gnueabihf-raspbian-x64/bin
+source /opt/ros/noetic/setup.bash
+```
