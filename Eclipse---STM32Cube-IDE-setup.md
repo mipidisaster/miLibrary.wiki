@@ -98,3 +98,13 @@ username@remotedevice:~$ sudo su
 username@remotedevice:~$ echo "source/opt/ros/<distrubition>/setup.bash" >> /etc/profile
 ```
 > After this you don't need to reference the `setup.bash` within the user's `.bashrc` file.
+
+# ROS Eclipse
+Should now have Eclipse setup with Java, Remote System Explorer, and Arbitrary lines. As well as a secure (ssh-key) link to the remote device.
+Can now start to create ROS packages whilst using the Eclipse setup.
+
+Majority of the useful steps to follow on initial setup is already captured within the ROS wiki - http://wiki.ros.org/IDEs#Eclipse.
+
+What will be captured here, is the steps that I have found/created to faciliate remote deployment of a ROS workspace/package (stored on the local machine) onto the remote device. As well as how it can be remotely debugged.
+
+## Configure for Remote Deployment
