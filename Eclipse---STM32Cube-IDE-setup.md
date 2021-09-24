@@ -87,6 +87,8 @@ user@machine:~$ ssh server1
 ``` 
 > Have included the Port option if this is useful, haven't needed to use it for now. So can ignore.
 
+Note, to delete all the created keys on the local machine, use `ssh-add -D`
+
 ## ROS for remote depolyment update
 As it is expected the remote device will be used for ROS, the system environment will need to be updated such that it looks at the ROS setup.bash file. This is done via updating the `/etc/profile` file.
 > File in `etc` are configuration files for the system (and other miscellaneous stuff).
