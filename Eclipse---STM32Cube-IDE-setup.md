@@ -69,7 +69,9 @@ This needs to be pushed to the remote device via:
 ```
 user@machine:~$ scp ~/.ssh/id_rsa.pub username@remotedevice:/home/username
 ```
-> Note, the `id_rsa` is the private keys, and `id_rsa.pub` is the public keys (hence why it is being pushed to the remote device)
+> Note, the `id_rsa` is the private keys, and `id_rsa.pub` is the public keys (hence why it is being pushed to the remote device).
+
+As this will be likely the first time you are connecting with the remote device, linux will ask you to accept the finger print. Accept this.
 
 You'll now need to log into the remote device, and add this public key to the remote local's `uathorized_keys`, located in `~.ssh/authorized_keys'. The following is one route to do this:
 ```
@@ -80,6 +82,16 @@ username@remotedevice:~$ chmod 600 ~/.ssh/authorized_keys
 ```
 > Note, may need to make this file if it doesn't exist already on the remote device.
 > chmod 600, makes the file a private file only for 'username'
+
+You can now put a `config` file into the local machine `.ssh` folder. Within this config file, you can give the remote device an alias (save make it easier to call the remote device via ssh). Additionally, can set 'strickhostkeychecking' to 'yes', which introduces an extra level of security; if the fingerprint changes to this remote device, it won't connect!
+```
+user@machine:~$ more .ssh/config
+Host server1
+   Hostname <remotedevice>
+   HostKeyAlias <AwesomeName>
+   StrictHostKeyChecking yes
+   User <username>
+``` 
 
 ## ROS for remote depolyment update
 As it is expected the remote device will be used for ROS, the system environment will need to be updated such that it looks at the ROS setup.bash file. This is done via updating the `/etc/profile` file.
