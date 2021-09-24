@@ -67,31 +67,25 @@ First generate a public key and private key on the local machine, using: `ssh-ke
 I've normally selected the default parameters - however, believe that there are some things that can be done here to improve security. Ultimatley, this will generate a key within the `.ssh` folder on the local machine: a file called `id_rsa.pub` and `id_rsa` will be in the `.ssh` folder.
 This needs to be pushed to the remote device via:
 ```
-user@machine:~$ scp ~/.ssh/id_rsa.pub username@remotedevice:/home/username
+user@machine:~$ ssh-copy-id username@remotedevice
 ```
 > Note, the `id_rsa` is the private keys, and `id_rsa.pub` is the public keys (hence why it is being pushed to the remote device).
 
 As this will be likely the first time you are connecting with the remote device, linux will ask you to accept the finger print. Accept this.
-
-You'll now need to log into the remote device, and add this public key to the remote local's `uathorized_keys`, located in `~.ssh/authorized_keys'. The following is one route to do this:
-```
-user@machine:~$ ssh username@remotedevice
-
-username@remotedevice:~$ cat id_rsa.pub >> ~/.ssh/authorized_keys
-username@remotedevice:~$ chmod 600 ~/.ssh/authorized_keys
-```
-> Note, may need to make this file if it doesn't exist already on the remote device.
-> chmod 600, makes the file a private file only for 'username'
-
-You can now put a `config` file into the local machine `.ssh` folder. Within this config file, you can give the remote device an alias (save make it easier to call the remote device via ssh). Additionally, can set 'strickhostkeychecking' to 'yes', which introduces an extra level of security; if the fingerprint changes to this remote device, it won't connect!
+You should now be able to access the remote device without a password (as the SSH keys are exchanged in the background).
+### Remote Aliases
+You can now put a `config` file into the local machine `.ssh` folder. Within this config file, you can give the remote device an alias (say make it easier to call the remote device via ssh). Additionally, can set 'strickhostkeychecking' to 'yes', which introduces an extra level of security; if the fingerprint changes to this remote device, it won't connect!
 ```
 user@machine:~$ more .ssh/config
 Host server1
    Hostname <remotedevice>
-   HostKeyAlias <AwesomeName>
+   Port <number>
    StrictHostKeyChecking yes
    User <username>
+
+user@machine:~$ ssh server1
 ``` 
+> Have included the Port option if this is useful, haven't needed to use it for now. So can ignore.
 
 ## ROS for remote depolyment update
 As it is expected the remote device will be used for ROS, the system environment will need to be updated such that it looks at the ROS setup.bash file. This is done via updating the `/etc/profile` file.
