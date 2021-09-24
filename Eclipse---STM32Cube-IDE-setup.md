@@ -107,4 +107,14 @@ Majority of the useful steps to follow on initial setup is already captured with
 
 What will be captured here, is the steps that I have found/created to faciliate remote deployment of a ROS workspace/package (stored on the local machine) onto the remote device. As well as how it can be remotely debugged.
 
+## Housekeeping
+When you first import the ROS project in Eclipse, you'll want to give the index sometime to sort out the files which are to be used.
+You'll also need to update the Project 'C/C++ Include Paths and Preprocessor Symbols' to look at the ROS installation location, which is typically: `/opt/ros/<distribution>/include`.
+> You'll also need to update this with any other libraries that your project may require.
+
+Finally, within the `milibrary` repository, there are "my" prefered preferences for the Eclipse workspace. So suggest that you import these preferences, which should:
+* Link the `CMakeLists.txt` as `xml` files
+* Link any file ending with `*.launch` again as `xml` files
+* Syntax colour coding
+
 ## Configure for Remote Deployment
