@@ -126,7 +126,7 @@ You should now be able to deploy the build remotely, and a copy of the deployed 
 ## Remote Debug
 Within `Run/Debug Configuration`, create a new `C/C++ Remote Application`. Within this point the `C/C++ Application` to the file you want to debug - note, this will need to be the copied version from the remote deploy.
 Then in the bottom create a new connection to the remote device. Setup a `SSH`, and make use of `Public key based authentication`.
-Within the `Remote Absolute File Path for C/C++ Application`, you'll need to type in the location of the file within the remote device, i.e. `/home/<username>/<ros_ws>/devel/lib/<package>.
+Within the `Remote Absolute File Path for C/C++ Application`, you'll need to type in the location of the file within the remote device, i.e. `/home/<username>/<ros_ws>/devel/lib/<package>`.
 
 You'll then  need to configure the Debugger to make use of the Cross-Compliation debugger created above, i.e. `GDB debugger: arm-linux-gnueabihf-gdb`. Then within the `Shared Libraries`, navigate to the Cross-Compliation library: `/home/<username>/tools/arm-bcm2708/gcc-linaro-arm-linux-gnueabihf-raspbian-x64/arm-linux-gnueabihf/lib`.
 Need to also put in somthing within the `Source` tab to tell the debugger were the source files located on the remote device are located. This can be done by adding a `Path Mapping` to either:
