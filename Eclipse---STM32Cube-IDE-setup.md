@@ -118,3 +118,7 @@ Finally, within the `milibrary` repository, there are "my" prefered preferences 
 * Syntax colour coding
 
 ## Configure for Remote Deployment
+Using the `xml` folder within the `milibrary` repository, the `remoteDevice.xml` file can be used to do remote deploy the build, along with Debugging/Releasing the code on the Remote device.
+This file can be run via `External Tools` selecting the `Ant Build`. Ensure that the `Base Directory` is pointing to the workspace root location (i.e. one level above the `src`). Within the `Targets` tab, select the option you want to run i.e. 'Debug (remote)'.
+Prior to running, put a copy of `mi_remote.properties' into the workspace\build folder, and ensure it is configured for remote device, remote username, and local workspace location.
+You should now be able to deploy the build remotely, and a copy of the deployed code will be copied into the workspace.
