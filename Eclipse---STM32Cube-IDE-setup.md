@@ -132,6 +132,6 @@ You'll then  need to configure the Debugger to make use of the Cross-Compliation
 Need to also put in somthing within the `Source` tab to tell the debugger were the source files located on the remote device are located. This can be done by adding a `Path Mapping` to either:
 * Point to the local copy of the ROS workspace, update the `Compliation path` to the remote ROS workspace, and the `Local file system path` to the local ROS workspace.
 * Mount the remote device to the local machine, using `sshfs`, and then point to this location:
-> sudo sshfs -o allow_other,default_permissions,IdentityFile=<location of id_rsa file> <remote device:/> <local file to mount too>
+> `sudo sshfs -o allow_other,default_permissions,IdentityFile=<location of id_rsa file> <remote device:/> <local file to mount too>`
 
 This ***should*** allow for remote debug use.
