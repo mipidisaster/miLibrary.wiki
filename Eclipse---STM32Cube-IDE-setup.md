@@ -46,6 +46,8 @@ Via the `help/install new software...`, install the following:
 * All terminals (work tiwh 'http://www.mihai-nita.net/eclipse')
 > As per note in https://wiki.ros.org/IDEs#Running_and_debugging_your_executables_within_Eclipse
 * ArbitraryLine (Eclipse Marketplace)
+* YAML Editor (Eclipse Marketplace)
+* Asciidoctor Editor (Eclipse Matketplace)
 
 # Cross-Compliation support
 As it is likely that Eclipse will be installed onto a desktop computer (e.g. Intel x86), it will be unable to compile/understand code designed for an ARM processor (i.e. RaspberryPi).
