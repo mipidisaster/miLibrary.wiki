@@ -51,3 +51,5 @@ Suggestions on how to setup Git - https://guides.github.com/
 Further guides - https://docs.github.com/en
 
 Pro Git book - https://git-scm.com/book/en/v2 (a bit difficult to read)
+
+Others - https://guides.codepath.com/ios/Using-Git-with-Terminal
