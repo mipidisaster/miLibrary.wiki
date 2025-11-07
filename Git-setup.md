@@ -9,6 +9,15 @@ To clone this repository, use the following command:
 
 If you want it in the current directory, add ` .` to the end of the string
 
+## Link submodules
+For any repository created, if you want to link any of the contents to another repository, then you need to create a sub-module.
+To do this within the local git version, run the following command:
+```
+git submodule add <url> <folder name/optional>
+```
+
+This will then create a new instance of the repository within the "main" repository.
+
 # Change Control
     git add .
     git add <directory>
